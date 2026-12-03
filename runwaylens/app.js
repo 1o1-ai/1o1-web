@@ -2,6 +2,7 @@ import {parse, sample, model, runway} from './finance.js';
 const byId = id => document.getElementById(id);
 let rows = parse(sample);
 let source = 'Sample company';
+let sampleData = true;
 let summary = '';
 let activeQuestion = '';
 const money = amount => new Intl.NumberFormat('en', {style:'currency',currency:byId('currency').value,maximumFractionDigits:0}).format(amount);
@@ -86,9 +87,11 @@ byId('import').addEventListener('change', async event => {
     if (sequence !== importSequence) return;
     rows = parsed;
     source = file.name;
+    sampleData = false;
     status.className = '';
     status.textContent = 'Imported ' + rows.length + ' months.';
     render();
+    document.dispatchEvent(new Event('runwaylens:monthly-data'));
   } catch (error) {
     if (sequence !== importSequence) return;
     status.className = 'error';
@@ -102,8 +105,10 @@ byId('reset').onclick = () => {
   byId('import').value = '';
   rows = parse(sample);
   source = 'Sample company';
+  sampleData = true;
   byId('fileStatus').textContent = '';
   render();
+  document.dispatchEvent(new Event('runwaylens:monthly-data'));
 };
 byId('currency').onchange = render;
 byId('template').onclick = () => download('runwaylens-sample.csv',sample,'text/csv');
@@ -115,3 +120,8 @@ controls.forEach(input => input.addEventListener('input', () => {
   if (activeQuestion) byId('answer').textContent = answer(activeQuestion);
 }));
 render();
+
+export function snapshot() {
+  return {rows:rows.slice(), source, sampleData, summary, projection:forecast()};
+}
+export {money, duration, download, answer};
