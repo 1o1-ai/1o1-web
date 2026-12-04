@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare LiteCart, OpenCart and Bagisto. Choose a storefront and request setup, hosting and support from Brahmexa.">
+<title>Brahmexa Commerce | Choose your store platform</title>
+<style>
+:root{color-scheme:dark;--bg:#15121d;--card:#211b2b;--text:#fff5f4;--muted:#d6c8d7;--line:#514354;--rose:#ffc0cc;--ink:#321523}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 65% 0%,#382238,transparent 42%),var(--bg);color:var(--text);font:1rem/1.6 system-ui,sans-serif}a{color:var(--rose)}a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffde8c;outline-offset:4px}header,main,footer{width:min(1120px,calc(100% - 2rem));margin:auto}header,footer{padding:1.25rem 0;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid var(--line)}footer{margin-top:3rem;border-top:1px solid var(--line)}header strong{letter-spacing:.045em}.hero{padding:clamp(3rem,9vw,7rem) 0 3rem;max-width:49rem}h1,h2,h3,p{margin:0}h1{font:500 clamp(2.75rem,7.5vw,5.9rem)/.98 Georgia,serif;letter-spacing:-.045em}h2{font:500 clamp(1.85rem,4vw,2.75rem)/1.13 Georgia,serif}h3{font-size:1.4rem}.hero p{margin-top:1.1rem;max-width:37rem;font-size:1.125rem}.muted,p,li{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.2rem}.card{display:flex;flex-direction:column;gap:.75rem;background:var(--card);border:1px solid var(--line);border-radius:1.15rem;padding:1.4rem;border-top:4px solid var(--accent)}.card strong{color:var(--accent)}.card ul{margin:0 0 .6rem;padding-left:1.15rem}.actions{margin-top:auto;display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}.button,button{display:inline-block;border:1px solid transparent;background:var(--rose);color:var(--ink);font:inherit;font-weight:750;text-decoration:none;padding:.55rem .8rem;border-radius:.55rem;cursor:pointer}.button:hover,button:hover{background:#ffdae0}.request{scroll-margin-top:1rem;margin-top:3.5rem;display:grid;grid-template-columns:1fr 1.1fr;gap:2rem;border:1px solid var(--line);border-radius:1.15rem;background:var(--card);padding:clamp(1.2rem,4vw,2.5rem)}.request p{margin-top:.65rem}form{display:grid;gap:.55rem}form button{justify-self:start}label{font-weight:650}select,textarea{width:100%;border:1px solid #806a81;border-radius:.5rem;color:var(--text);background:var(--bg);font:inherit;padding:.55rem .65rem}textarea{min-height:6rem;resize:vertical}small{color:var(--muted);font-size:.875rem}@media(max-width:820px){.grid{grid-template-columns:1fr}.request{grid-template-columns:1fr}} 
+</style>
+</head>
+<body>
+<header><strong>Brahmexa Commerce</strong><a href="https://yogabrata.com/">All projects</a></header>
+<main>
+<section class="hero"><h1>Choose your online store platform.</h1><p>Compare three platforms for selling online. Brahmexa can set up, host, and support the store you choose.</p></section>
+<section aria-labelledby="platforms"><h2 id="platforms">Compare platforms</h2>
+<div class="grid">
+<article class="card" style="--accent:#ffc0cc"><strong>LiteCart</strong><h3>Simple store</h3><p>For local shops and small brands with a straightforward catalog.</p><ul><li>Product catalog and checkout</li><li>Basic order management</li><li>LiteCart attribution in the standard setup</li></ul><div class="actions"><a class="button" href="#request" data-platform="LiteCart" aria-label="Choose LiteCart">Choose LiteCart</a><a href="https://www.litecart.net/en/demo" aria-label="View official LiteCart demo">Official demo</a></div></article>
+<article class="card" style="--accent:#c6c3ff"><strong>OpenCart</strong><h3>Retail storefront</h3><p>For retailers who need more catalog and promotion options.</p><ul><li>Product options and promotions</li><li>Payment and shipping extensions</li><li>Razorpay extension available</li></ul><div class="actions"><a class="button" href="#request" data-platform="OpenCart" aria-label="Choose OpenCart">Choose OpenCart</a><a href="https://www.opencart.com/index.php?route=cms/demo" aria-label="View official OpenCart demo">Official demo</a></div></article>
+<article class="card" style="--accent:#f6d59f"><strong>Bagisto</strong><h3>Custom commerce</h3><p>For manufacturers, distributors, and stores with specific workflows.</p><ul><li>Laravel-based storefront</li><li>Dealer pricing and quote workflows can be scoped</li><li>ERP integration can be scoped</li></ul><div class="actions"><a class="button" href="#request" data-platform="Bagisto" aria-label="Choose Bagisto">Choose Bagisto</a><a href="https://demo.bagisto.com/get-started" aria-label="View official Bagisto demo">Official demo</a></div></article>
+</div></section>
+<section class="request" id="request" aria-labelledby="request-title"><div><h2 id="request-title">Request a quote</h2><p>Tell us what you sell and what your store needs. Setup, hosting, support, and any extensions or custom work are quoted based on your requirements.</p></div>
+<form id="inquiry">
+<label for="platform">Platform</label><select id="platform" name="platform" required><option value="">Select a platform</option><option>LiteCart</option><option>OpenCart</option><option>Bagisto</option><option>Help me choose</option></select>
+<label for="details">Store requirements <small>(optional)</small></label><textarea id="details" name="details" maxlength="1600" placeholder="Company, catalog size, and any payment or shipping needs"></textarea>
+<button type="submit">Open email draft</button><small>Your email app opens with the inquiry ready for you to send.</small>
+</form></section>
+</main>
+<footer><span>Brahmexa Commerce</span><a href="mailto:yogabrata@brahmexa.com">Contact Brahmexa</a></footer>
+<script>
+const platform = document.getElementById('platform');
+for (const link of document.querySelectorAll('[data-platform]')) {
+  link.addEventListener('click', () => {
+    platform.value = link.dataset.platform;
+    platform.focus({ preventScroll: true });
+  });
+}
+document.getElementById('inquiry').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const details = document.getElementById('details').value.trim();
+  const subject = 'Brahmexa Commerce inquiry: ' + platform.value;
+  const body = 'Hello Brahmexa,\n\nI would like a quote for an online store.\n\nPlatform: ' + platform.value + '\n\nStore requirements:\n' + details;
+  window.location.href = 'mailto:yogabrata@brahmexa.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
