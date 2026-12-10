@@ -1,7 +1,7 @@
 const scene = document.querySelector(".salon-scene");
 const toggle = scene.querySelector(".scene-toggle");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-let paused = false;
+let motionOverride = null;
 
 function resetTilt() {
   scene.style.removeProperty("--tilt-x");
@@ -9,19 +9,20 @@ function resetTilt() {
 }
 
 function updateMotion() {
-  scene.classList.toggle("motion-enabled", !reducedMotion.matches);
-  scene.classList.toggle("motion-paused", paused);
-  toggle.hidden = reducedMotion.matches;
-  toggle.textContent = paused ? "Resume motion" : "Pause motion";
-  if (paused || reducedMotion.matches) resetTilt();
+  const playing = motionOverride ?? !reducedMotion.matches;
+  scene.classList.toggle("motion-enabled", playing);
+  scene.classList.toggle("motion-paused", !playing);
+  toggle.hidden = false;
+  toggle.textContent = playing ? "Pause motion" : "Play motion";
+  if (!playing || reducedMotion.matches) resetTilt();
 }
 
 toggle.addEventListener("click", () => {
-  paused = !paused;
+  motionOverride = !(motionOverride ?? !reducedMotion.matches);
   updateMotion();
 });
 scene.addEventListener("pointermove", event => {
-  if (paused || reducedMotion.matches || event.pointerType !== "mouse") return;
+  if (scene.classList.contains("motion-paused") || reducedMotion.matches || event.pointerType !== "mouse") return;
   const bounds = scene.getBoundingClientRect();
   const x = (event.clientX - bounds.left) / bounds.width - 0.5;
   const y = (event.clientY - bounds.top) / bounds.height - 0.5;
@@ -29,5 +30,8 @@ scene.addEventListener("pointermove", event => {
   scene.style.setProperty("--tilt-y", (x * 4) + "deg");
 });
 scene.addEventListener("pointerleave", resetTilt);
-reducedMotion.addEventListener("change", updateMotion);
+reducedMotion.addEventListener("change", () => {
+  motionOverride = null;
+  updateMotion();
+});
 updateMotion();
