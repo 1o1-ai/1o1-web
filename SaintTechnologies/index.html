@@ -1,17 +1,23 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore haircuts, colour, facials, beard grooming and salon products."><meta name="theme-color" content="#f8f1e9"><title>Hair, skin & grooming | Saint Salon</title><link rel="stylesheet" href="salon.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore haircuts, colour, facials, beard grooming and salon products."><meta name="theme-color" content="#f8f1e9"><title>Hair, skin & grooming | Saint Salon</title><link rel="stylesheet" href="salon.css"><link rel="stylesheet" href="salon-hero.css"></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="wrap"><a class="brand" href="./">Saint <em>Salon</em></a><nav aria-label="Main navigation"><a href="hair.html">Hair</a><a href="skin.html">Skin</a><a href="barber.html">Barber</a><a href="products.html">Products</a><a class="pill" href="visit.html">Plan a visit</a></nav></header><main id="main" class="editorial">
-<section class="showcase" aria-label="Explore salon services">
-  <div class="showcase-copy">
-    <div class="showcase-tabs" aria-label="Featured service"><a href="hair.html" data-panel="0" aria-current="true">Hair</a><a href="skin.html" data-panel="1">Skin</a><a href="barber.html" data-panel="2">Barber</a></div>
-    <div class="showcase-story" aria-live="polite">
-      <p class="eyebrow" id="showcase-label">Shape, colour & movement</p>
-      <h1 id="showcase-title">Meet your<br><em>next cut.</em></h1>
-      <p id="showcase-detail">Cut & finish · Colour refresh · Blow-dry</p>
-      <a class="outline-link" id="showcase-link" href="hair.html">Explore hair <span aria-hidden="true">↗</span></a>
+<section class="salon-scene" aria-labelledby="scene-title">
+  <div class="scene-perspective" aria-hidden="true"><div class="scene-plane"><img class="scene-image" src="https://images.pexels.com/photos/7750108/pexels-photo-7750108.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2000" srcset="https://images.pexels.com/photos/7750108/pexels-photo-7750108.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000 1000w, https://images.pexels.com/photos/7750108/pexels-photo-7750108.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=2000 2000w" sizes="100vw" width="2000" height="1290" alt="" fetchpriority="high"></div></div>
+  <div class="scene-grade" aria-hidden="true"></div>
+  <div class="scene-content">
+    <div class="scene-heading">
+      <p class="eyebrow">Saint Salon</p>
+      <h1 id="scene-title">Take <em>a seat.</em></h1>
+      <p>Explore hair, facials and grooming.</p>
     </div>
+    <nav class="scene-nav" aria-label="Explore salon services">
+      <a href="hair.html"><span>Hair</span><small>Cut, colour &amp; care</small><b aria-hidden="true">↗</b></a>
+      <a href="skin.html"><span>Skin</span><small>Facials &amp; finishing</small><b aria-hidden="true">↗</b></a>
+      <a href="barber.html"><span>Barber</span><small>Beard &amp; grooming</small><b aria-hidden="true">↗</b></a>
+      <a href="products.html"><span>Products</span><small>Salon care at home</small><b aria-hidden="true">↗</b></a>
+    </nav>
   </div>
-  <div class="showcase-art"><img class="hair active" src="https://images.pexels.com/photos/29498301/pexels-photo-29498301.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="A stylist working on a client's hair" fetchpriority="high" decoding="async"><img class="skin" src="https://images.pexels.com/photos/7446667/pexels-photo-7446667.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="An aesthetician performing a facial" loading="lazy" aria-hidden="true" decoding="async"><img class="barber" src="https://images.pexels.com/photos/13810876/pexels-photo-13810876.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="A barber shaping a client's beard" loading="lazy" aria-hidden="true" decoding="async"><a class="art-cta" href="visit.html">Plan<br>a visit <span aria-hidden="true">↗</span></a></div>
+  <button class="scene-toggle" type="button" hidden>Pause motion</button>
 </section>
 <section class="wrap editorial-menu" id="services">
   <div class="section-title"><h2>Find your service.</h2><a href="visit.html">Build a service shortlist ↗</a></div>
@@ -19,4 +25,4 @@
   <a class="editorial-card card-products" href="products.html"><img src="https://images.pexels.com/photos/8709584/pexels-photo-8709584.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="" loading="lazy" decoding="async"><span class="card-caption"><span><strong>The product shelf</strong><small>Hair, skin &amp; beard care at home</small></span><span aria-hidden="true">↗</span></span></a></div>
 </section>
 <section class="wrap pairing"><div><p class="eyebrow">Two services, one visit</p><h2>Cut <em>&amp;</em> beard.</h2><p>Classic cut and beard sculpt · 60 min · ₹1,000 indicative</p></div><a class="pill" href="visit.html?service=Cut%20%26%20beard">Select this pairing ↗</a></section>
-</main><script src="showcase.js" defer></script><footer class="wrap"><a class="brand" href="./">Saint <em>Salon</em></a><span>Saint Technologies</span><a href="credits.html">Photo credits</a></footer></body></html>
+</main><script src="salon-hero.js" defer></script><footer class="wrap"><a class="brand" href="./">Saint <em>Salon</em></a><span>Saint Technologies</span><a href="credits.html">Photo credits</a></footer></body></html>
