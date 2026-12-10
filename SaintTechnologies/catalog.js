@@ -3,7 +3,7 @@
   const mode = root.dataset.mode;
   const productPage = mode === "products";
   const planner = mode === "visit";
-  const branches = ["Khan Market", "Promenade", "Saket"];
+  const branches = ["Khan Market", "Promenade"];
   const genderLabels = {Female: "Women", Male: "Men", Both: "Any"};
   const params = new URLSearchParams(location.search);
   const requestedBranch = branches.indexOf(params.get("branch"));
