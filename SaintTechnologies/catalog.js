@@ -46,10 +46,11 @@
   const branchField = productPage ? null : select("Branch", branches.map((name, index) => [String(index), name]), String(branch));
   const client = productPage || mode === "barber" ? null : select("Client", [["", "All"], ["Female", "Women"], ["Male", "Men"]]);
   const stylist = productPage ? null : select("Stylist", [["", "Any"], ["Female", "Female stylist"], ["Male", "Male stylist"]]);
-  const category = select("Category", [["", "All categories"], ...options(planner || productPage ? "category" : "subcategory")]);
+  const category = select("Category", [["", "All categories"], ...options(planner || productPage ? "category" : "subcategory")], params.get("category") || "");
   const brand = productPage ? select("Brand", [["", "All brands"], ...options("brand")]) : null;
   const search = field(productPage ? "Search products" : "Search services", element("input"));
   search.type = "search";
+  search.value = params.get("q") || "";
   const count = element("p");
   count.setAttribute("role", "status");
   const list = element("div", "", "menu-rows");
@@ -61,7 +62,8 @@
   summary.setAttribute("aria-live", "polite");
   const save = element("button", "Save my shortlist", "pill");
   root.append(controls);
-  if (planner) root.append(summary, save);
+  const call = element("a", "", "pill booking-call");
+  if (planner) root.append(summary, save, call);
   root.append(count, list, pager);
 
   function selections() {
@@ -122,13 +124,18 @@
       (!stylist?.value || item.stylist === stylist.value || item.stylist === "Both") &&
       (!category.value || item[categoryKey] === category.value) &&
       (!brand?.value || item.brand === brand.value) &&
-      [item.name, item.brand, item.group, item.subcategory].filter(Boolean).join(" ").toLowerCase().includes(query));
+      [item.name, item.brand, item.group, item.subcategory, item.category].filter(Boolean).join(" ").toLowerCase().includes(query));
     const start = page * pageSize;
     count.textContent = matches.length ? "Showing " + (start + 1) + "–" + Math.min(start + pageSize, matches.length) + " of " + matches.length : "No matches.";
     list.replaceChildren(...matches.slice(start, start + pageSize).map(card));
     previous.disabled = page === 0;
     next.disabled = start + pageSize >= matches.length;
-    if (planner) updateSummary();
+    if (planner) {
+      updateSummary();
+      const phone = branch === 0 ? "+919311429017" : "+919311475583";
+      call.href = "tel:" + phone;
+      call.textContent = "Call " + branches[branch] + " to book";
+    }
   }
 
   controls.addEventListener("input", () => {
