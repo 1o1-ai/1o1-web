@@ -19,3 +19,14 @@
 #catalog .menu-rows article { gap: .8rem; }
 #catalog input[type=checkbox] { accent-color: #3d573e; }
 .catalog-summary { margin-block: 1rem; }
+
+.outlet-section { margin-block: 2rem; }
+.outlet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.outlet-card { padding: 1rem; border: 1px solid var(--rule); background: #fffaf3; }
+.outlet-card address { font-style: normal; margin-block: .5rem; }
+.outlet-card a { text-decoration: underline; }
