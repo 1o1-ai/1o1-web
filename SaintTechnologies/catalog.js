@@ -73,7 +73,7 @@
     const minutes = selected.reduce((sum, item) => sum + item.minutes, 0);
     const price = selected.reduce((sum, item) => sum + item.prices[branch], 0);
     summary.textContent = selected.length
-      ? selected.length + " selected · " + minutes + " min · " + money.format(price) + " estimated before tax"
+      ? selected.length + " selected · " + minutes + " min · " + money.format(price) + " estimated before GST"
       : "Choose services to estimate your visit.";
     save.disabled = selected.length === 0;
   }
@@ -86,7 +86,7 @@
     detail.append(element("p", tags.filter(Boolean).join(" · "), "eyebrow"), element("h3", item.name));
     const meta = element("div", "", "service-meta");
     if (productPage) {
-      meta.append(element("span", item.price ? money.format(item.price) : "Ask for price"));
+      meta.append(element("span", item.price ? "MRP " + money.format(item.price) : "Ask for MRP"));
     } else {
       meta.append(element("span", item.minutes + " min · " + money.format(item.prices[branch])));
       if (planner) {
