@@ -1,0 +1,21 @@
+.catalog-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .75rem;
+  margin-block: 1rem;
+}
+.catalog-controls label { display: grid; gap: .3rem; font-weight: 650; }
+.catalog-controls input, .catalog-controls select {
+  min-width: 0;
+  min-height: 44px;
+  padding: .5rem;
+  border: 1px solid #8b796f;
+  color: inherit;
+  background: #fffaf3;
+  font: inherit;
+}
+#catalog .catalog-pager { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-block: 1rem; }
+#catalog .pill:disabled { opacity: .55; cursor: default; }
+#catalog .menu-rows article { gap: .8rem; }
+#catalog input[type=checkbox] { accent-color: #3d573e; }
+.catalog-summary { margin-block: 1rem; }
